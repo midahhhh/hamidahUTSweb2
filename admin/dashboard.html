@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Crasco Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans">
+    
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <!-- Sidebar -->
+        <aside class="w-full md:w-64 bg-indigo-900 text-white p-6 shadow-2xl flex flex-col md:sticky md:top-0 md:h-screen">
+            <h1 class="text-2xl font-black mb-10 tracking-widest uppercase italic text-center md:text-left">CRASCO. <span class="text-xs block text-indigo-300 not-italic tracking-normal normal-case font-bold">Admin Panel</span></h1>
+            
+            <nav class="space-y-4 flex-1">
+                <a href="dashboard.html" class="flex items-center space-x-3 bg-white text-indigo-950 px-4 py-3 rounded-xl font-bold shadow-lg text-sm transition">
+                    <span>🏠</span> <span>Dashboard Overview</span>
+                </a>
+                <a href="manage_products.html" class="flex items-center space-x-3 hover:bg-white/10 px-4 py-3 rounded-xl transition font-bold text-white/80 text-sm">
+                    <span>👕</span> <span>Kelola Produk</span>
+                </a>
+                <a href="orders.html" class="flex items-center space-x-3 hover:bg-white/10 px-4 py-3 rounded-xl transition font-bold text-white/80 text-sm">
+                    <span>📦</span> <span>Pesanan Masuk</span>
+                </a>
+                <a href="../index.html" class="flex items-center space-x-3 hover:bg-white/10 px-4 py-3 rounded-xl transition font-bold text-indigo-200 text-sm border border-indigo-700/50">
+                    <span>🛒</span> <span>Lihat Toko Online</span>
+                </a>
+            </nav>
+
+            <div class="mt-6 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-8 h-8 rounded-full bg-white text-indigo-900 flex items-center justify-center font-black text-sm">A</div>
+                    <div>
+                        <p id="admin-name" class="text-xs font-bold">Admin</p>
+                        <p class="text-indigo-300 text-[10px]">Administrator</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="w-full flex items-center justify-center md:justify-start space-x-2 text-red-300 hover:text-red-500 font-black uppercase tracking-widest text-[10px] transition">
+                    <span>🚪</span> <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-12">
+            <header class="mb-10">
+                <h2 class="text-3xl font-black text-indigo-950 uppercase italic tracking-tighter">Dashboard Overview</h2>
+                <p class="text-slate-500 text-xs uppercase font-bold tracking-widest">Selamat datang kembali, <span id="admin-name-2" class="text-indigo-600"></span></p>
+            </header>
+
+            <!-- Stat Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="flex items-center justify-between mb-4">
+                        <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">Total Produk</p>
+                        <span class="text-2xl">👕</span>
+                    </div>
+                    <p id="stat-total-products" class="text-4xl font-black text-indigo-950">-</p>
+                    <a href="manage_products.html" class="text-[10px] text-indigo-500 font-bold hover:underline mt-2 block">Kelola Produk →</a>
+                </div>
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="flex items-center justify-between mb-4">
+                        <p class="text-[10px] uppercase font-black tracking-widest text-slate-400">Total Pesanan</p>
+                        <span class="text-2xl">📦</span>
+                    </div>
+                    <p id="stat-total-orders" class="text-4xl font-black text-indigo-950">-</p>
+                    <a href="orders.html" class="text-[10px] text-indigo-500 font-bold hover:underline mt-2 block">Lihat Semua →</a>
+                </div>
+                <div class="bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl p-6 shadow-sm border border-amber-100 hover:shadow-md transition">
+                    <div class="flex items-center justify-between mb-4">
+                        <p class="text-[10px] uppercase font-black tracking-widest text-white/80">Pending Pesanan</p>
+                        <span class="text-2xl">⏳</span>
+                    </div>
+                    <p id="stat-pending-orders" class="text-4xl font-black text-white">-</p>
+                    <a href="orders.html" class="text-[10px] text-white/80 font-bold hover:underline mt-2 block">Proses Sekarang →</a>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-600 to-violet-600 rounded-3xl p-6 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center justify-between mb-4">
+                        <p class="text-[10px] uppercase font-black tracking-widest text-white/80">Total Revenue</p>
+                        <span class="text-2xl">💰</span>
+                    </div>
+                    <p id="stat-total-revenue" class="text-xl font-black text-white">-</p>
+                    <p class="text-[10px] text-white/60 mt-2">Total semua transaksi</p>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="p-6 border-b border-slate-50 flex justify-between items-center">
+                    <div>
+                        <h3 class="font-black text-indigo-950">Pesanan Terbaru</h3>
+                        <p class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">5 pesanan terakhir</p>
+                    </div>
+                    <a href="orders.html" class="text-xs text-indigo-600 font-black hover:underline">Lihat semua →</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-100 bg-slate-50 text-[10px] uppercase font-bold text-slate-400">
+                                <th class="p-4">Order ID</th>
+                                <th class="p-4">Pelanggan</th>
+                                <th class="p-4">Total</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4">Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders-body">
+                            <tr>
+                                <td colspan="5" class="p-8 text-center text-xs text-gray-400">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+            const user = JSON.parse(localStorage.getItem('adminUser') || '{}');
+            const nameEl = document.getElementById('admin-name-2');
+            if (nameEl) nameEl.textContent = user.name || 'Admin';
+            const nameEl2 = document.getElementById('admin-name');
+            if (nameEl2) nameEl2.textContent = user.name || 'Admin';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Produk - Admin Crasco Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans">
+    
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <!-- Sidebar -->
+        <aside class="w-full md:w-64 bg-indigo-900 text-white p-6 shadow-2xl flex flex-col md:sticky md:top-0 md:h-screen">
+            <h1 class="text-2xl font-black mb-10 tracking-widest uppercase italic text-center md:text-left">CRASCO. <span class="text-xs block text-indigo-300 not-italic tracking-normal normal-case font-bold">Admin Panel</span></h1>
+            
+            <nav class="space-y-4 flex-1">
+                <a href="dashboard.html" class="flex items-center space-x-3 hover:bg-white/10 px-4 py-3 rounded-xl transition font-bold text-white/80 text-sm">
+                    <span>🏠</span> <span>Dashboard Overview</span>
+                </a>
+                <a href="manage_products.html" class="flex items-center space-x-3 bg-white text-indigo-950 px-4 py-3 rounded-xl font-bold shadow-lg text-sm transition">
+                    <span>👕</span> <span>Kelola Produk</span>
+                </a>
+                <a href="orders.html" class="flex items-center space-x-3 hover:bg-white/10 px-4 py-3 rounded-xl transition font-bold text-white/80 text-sm">
+                    <span>📦</span> <span>Pesanan Masuk</span>
+                </a>
+                <a href="../index.html" class="flex items-center space-x-3 hover:bg-white/10 px-4 py-3 rounded-xl transition font-bold text-indigo-200 text-sm border border-indigo-700/50">
+                    <span>🛒</span> <span>Lihat Toko Online</span>
+                </a>
+            </nav>
+
+            <div class="mt-6 pt-4 border-t border-white/10">
+                <button onclick="logout()" class="w-full flex items-center justify-center md:justify-start space-x-2 text-red-300 hover:text-red-500 font-black uppercase tracking-widest text-[10px]">
+                    <span>🚪</span> <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-12">
+            <header class="mb-8">
+                <a href="manage_products.html" class="text-indigo-600 font-bold text-xs hover:underline mb-4 inline-block">← Kembali ke Kelola Produk</a>
+                <h2 class="text-3xl font-black text-indigo-950 uppercase italic tracking-tighter">Edit Produk</h2>
+                <p class="text-slate-500 text-xs uppercase font-bold tracking-widest">Ubah data produk yang sudah ada</p>
+            </header>
+            
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-slate-100 max-w-2xl">
+                <div id="edit-loading" class="text-center text-slate-400 text-sm py-8">Memuat data produk...</div>
+                <form id="edit-product-form" class="space-y-6 hidden">
+                    <input type="hidden" id="edit-prod-id">
+                    
+                    <div>
+                        <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Nama Produk *</label>
+                        <input type="text" id="edit-prod-name" required
+                            class="w-full px-5 py-3 rounded-xl border-2 border-slate-100 focus:border-indigo-500 bg-slate-50 outline-none transition text-sm font-medium">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Harga (Rp) *</label>
+                            <input type="number" id="edit-prod-price" min="0" required
+                                class="w-full px-5 py-3 rounded-xl border-2 border-slate-100 focus:border-indigo-500 bg-slate-50 outline-none transition text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Stok *</label>
+                            <input type="number" id="edit-prod-stock" min="0" required
+                                class="w-full px-5 py-3 rounded-xl border-2 border-slate-100 focus:border-indigo-500 bg-slate-50 outline-none transition text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Kategori</label>
+                        <select id="edit-prod-category"
+                            class="w-full px-5 py-3 rounded-xl border-2 border-slate-100 focus:border-indigo-500 bg-slate-50 outline-none transition text-sm">
+                            <option value="MAN">MAN</option>
+                            <option value="WOMEN">WOMEN</option>
+                            <option value="KIDS">KIDS</option>
+                            <option value="OPTICAL">OPTICAL</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">URL Gambar Produk</label>
+                        <input type="url" id="edit-prod-image"
+                            class="w-full px-5 py-3 rounded-xl border-2 border-slate-100 focus:border-indigo-500 bg-slate-50 outline-none transition text-sm">
+                        <div class="mt-2" id="edit-image-preview-container">
+                            <img id="edit-image-preview" src="" alt="Preview" class="h-24 w-24 object-cover rounded-xl border border-slate-200 hidden">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Deskripsi Produk</label>
+                        <textarea id="edit-prod-desc" rows="3"
+                            class="w-full px-5 py-3 rounded-xl border-2 border-slate-100 focus:border-indigo-500 bg-slate-50 outline-none transition text-sm resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-4 flex gap-4">
+                        <button type="submit" class="flex-1 bg-indigo-600 text-white font-black py-4 rounded-2xl hover:bg-indigo-700 transition shadow-xl uppercase tracking-widest text-xs">
+                            Simpan Perubahan
+                        </button>
+                        <a href="manage_products.html" class="flex-1 text-center bg-slate-100 text-slate-600 font-black py-4 rounded-2xl hover:bg-slate-200 transition uppercase tracking-widest text-xs">
+                            Batal
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadEditProduct);
+    </script>
+</body>
+</html>

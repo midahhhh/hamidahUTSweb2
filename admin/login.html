@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Crasco Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-950 via-indigo-900 to-violet-900 flex items-center justify-center p-4">
+
+    <!-- Decorative blobs -->
+    <div class="absolute top-0 left-0 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+
+    <div class="relative z-10 bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-br from-indigo-900 to-violet-900 p-10 text-center">
+            <h1 class="text-3xl font-black text-white tracking-widest uppercase italic">CRASCO.</h1>
+            <p class="text-indigo-200 text-xs mt-2 font-bold tracking-widest uppercase">Admin Panel</p>
+        </div>
+
+        <!-- Form -->
+        <div class="p-10">
+            <h2 class="text-xl font-black text-indigo-950 mb-2">Masuk ke Dashboard</h2>
+            <p class="text-slate-400 text-xs mb-8">Hanya untuk administrator toko Crasco Shop</p>
+
+            <form id="admin-login-form" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Email Admin</label>
+                    <input type="email" id="login-email" placeholder="admin@crasco.com" required
+                        class="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-indigo-500 bg-slate-50 outline-none transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required
+                        class="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-indigo-500 bg-slate-50 outline-none transition text-sm">
+                </div>
+
+                <p id="login-error" class="text-red-500 text-xs font-semibold min-h-[16px]"></p>
+
+                <button type="submit" id="login-btn"
+                    class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-black py-4 rounded-2xl hover:from-indigo-700 hover:to-violet-700 transition shadow-xl uppercase tracking-widest text-xs">
+                    Masuk ke Dashboard
+                </button>
+            </form>
+
+            <div class="mt-8 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-2">Default Admin Account</p>
+                <p class="text-xs text-slate-600">Email: <span class="font-mono font-bold">admin@crasco.com</span></p>
+                <p class="text-xs text-slate-600">Password: <span class="font-mono font-bold">admin123</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        // Check if already logged in
+        if (localStorage.getItem('adminToken')) {
+            window.location.href = 'dashboard.html';
+        }
+        document.getElementById('admin-login-form').addEventListener('submit', handleAdminLogin);
+    </script>
+</body>
+</html>
