@@ -14,12 +14,17 @@
     <section id="auth-page" class="fixed inset-0 bg-white dark:bg-slate-900 z-[100] flex items-center justify-center p-4">
         <div class="w-full max-w-md p-8 border dark:border-slate-700 rounded-3xl shadow-2xl bg-white dark:bg-slate-800">
             <h2 class="text-3xl font-black text-center mb-2 text-indigo-600 tracking-tighter">CRASCO.</h2>
-            <p class="text-slate-400 text-center text-sm mb-8 italic">Masuk atau daftar akun baru</p>
+            <p id="auth-title" class="text-slate-400 text-center text-sm mb-6 italic">Masuk ke akun Anda</p>
             <form id="auth-form" class="space-y-4">
+                <input type="text" id="auth-name" placeholder="Nama Lengkap" class="w-full p-3 border dark:border-slate-700 dark:bg-slate-900 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 hidden">
                 <input type="email" id="email" placeholder="Email" class="w-full p-3 border dark:border-slate-700 dark:bg-slate-900 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500" required>
                 <input type="password" id="password" placeholder="Password (Min 6 Karakter)" class="w-full p-3 border dark:border-slate-700 dark:bg-slate-900 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500" minlength="6" required>
-                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold shadow-lg hover:bg-indigo-700 transition">Mulai Belanja</button>
+                <button type="submit" id="auth-submit-btn" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold shadow-lg hover:bg-indigo-700 transition">Masuk</button>
             </form>
+            <div class="text-center mt-6 text-sm">
+                <span id="auth-toggle-text" class="text-slate-500">Belum punya akun?</span>
+                <button onclick="toggleAuthMode()" id="auth-toggle-btn" class="text-indigo-600 font-bold hover:underline focus:outline-none ml-1">Daftar Sekarang</button>
+            </div>
         </div>
     </section>
 

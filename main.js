@@ -5,68 +5,79 @@ let allProducts = [];
 let cart = JSON.parse(localStorage.getItem('h_cart')) || [];
 
 // --- 1. AUTHENTICATION LOGIC ---
+let isRegisterMode = false;
+
+window.toggleAuthMode = () => {
+    isRegisterMode = !isRegisterMode;
+    const titleEl = document.getElementById('auth-title');
+    const nameInput = document.getElementById('auth-name');
+    const submitBtn = document.getElementById('auth-submit-btn');
+    const toggleText = document.getElementById('auth-toggle-text');
+    const toggleBtn = document.getElementById('auth-toggle-btn');
+    
+    if (isRegisterMode) {
+        titleEl.textContent = 'Daftar akun baru';
+        nameInput.classList.remove('hidden');
+        nameInput.required = true;
+        submitBtn.textContent = 'Daftar';
+        toggleText.textContent = 'Sudah punya akun?';
+        toggleBtn.textContent = 'Masuk';
+    } else {
+        titleEl.textContent = 'Masuk ke akun Anda';
+        nameInput.classList.add('hidden');
+        nameInput.required = false;
+        submitBtn.textContent = 'Masuk';
+        toggleText.textContent = 'Belum punya akun?';
+        toggleBtn.textContent = 'Daftar Sekarang';
+    }
+};
+
 const authForm = document.getElementById('auth-form');
 if (authForm) {
     authForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = document.getElementById('email').value;
         const pass = document.getElementById('password').value;
+        const name = document.getElementById('auth-name').value;
 
         if (pass.length < 6) return alert("Password minimal 6 karakter!");
 
         try {
-            // Coba login terlebih dahulu
-            const loginRes = await fetch(`${API_BASE_URL}/users/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password: pass })
-            });
-
-            const loginData = await loginRes.json();
-
-            if (loginRes.ok) {
-                // Login sukses
-                sessionStorage.setItem('isLogged', 'true');
-                localStorage.setItem('token', loginData.token);
-                localStorage.setItem('user', JSON.stringify(loginData.user));
-                loginSuccess();
-            } else if (loginData.message && (loginData.message.includes('salah') || loginData.message.includes('tidak ditemukan') || loginData.message.includes('not found'))) {
-                // Email tidak ditemukan -> Auto Register (UTS Behavior)
+            if (isRegisterMode) {
+                // Register Mode
                 const regRes = await fetch(`${API_BASE_URL}/users/register`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: email.split('@')[0],
-                        email: email,
-                        password: pass
-                    })
+                    body: JSON.stringify({ name, email, password: pass })
                 });
 
                 const regData = await regRes.json();
 
                 if (regRes.ok) {
-                    // Coba login kembali setelah register sukses
-                    const loginRes2 = await fetch(`${API_BASE_URL}/users/login`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ email, password: pass })
-                    });
-                    
-                    const loginData2 = await loginRes2.json();
-                    
-                    if (loginRes2.ok) {
-                        sessionStorage.setItem('isLogged', 'true');
-                        localStorage.setItem('token', loginData2.token);
-                        localStorage.setItem('user', JSON.stringify(loginData2.user));
-                        loginSuccess();
-                    } else {
-                        alert(loginData2.message);
-                    }
+                    alert('Registrasi berhasil! Silakan login.');
+                    toggleAuthMode(); // Switch back to login mode
+                    document.getElementById('auth-name').value = '';
                 } else {
                     alert(regData.message || 'Pendaftaran gagal');
                 }
             } else {
-                alert(loginData.message || 'Login gagal');
+                // Login Mode
+                const loginRes = await fetch(`${API_BASE_URL}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password: pass })
+                });
+
+                const loginData = await loginRes.json();
+
+                if (loginRes.ok) {
+                    sessionStorage.setItem('isLogged', 'true');
+                    localStorage.setItem('token', loginData.token);
+                    localStorage.setItem('user', JSON.stringify(loginData.user));
+                    loginSuccess();
+                } else {
+                    alert(loginData.message || 'Login gagal');
+                }
             }
         } catch (err) {
             console.error(err);
