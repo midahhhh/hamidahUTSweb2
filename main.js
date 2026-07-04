@@ -1,5 +1,5 @@
 // API Configuration - Ubah URL ini ke URL Railway Anda setelah dideploy
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = 'https://crasco-backend-production.up.railway.app/api';
 
 let allProducts = [];
 let cart = JSON.parse(localStorage.getItem('h_cart')) || [];

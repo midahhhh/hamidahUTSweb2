@@ -1,7 +1,7 @@
 // admin.js - Admin Panel JavaScript untuk Crasco Shop
 // Terintegrasi dengan Backend API
 
-const API_BASE = 'http://localhost:3000/api';
+const API_BASE = 'https://crasco-backend-production.up.railway.app/api';
 let currentOrderId = null;
 
 // ===================== AUTH =====================
